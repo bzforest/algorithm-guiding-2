@@ -6,7 +6,24 @@
 */
 
 function heaviestBagPair(bagWeights) {
-  // Start Coding Here
+  
+  let maxWeight = 0
+  let weightSet = []
+  
+  for (let i = 0; i < bagWeights.length; i++) {
+
+    if (bagWeights.length < 2) {
+      return null
+    }
+
+    let currentWeight = bagWeights[i] + bagWeights[i + 1]
+
+    if (currentWeight > maxWeight) {
+      maxWeight = currentWeight
+      weightSet = bagWeights[i] + bagWeights[i + 1]
+    }
+  }
+  return weightSet
 }
 
 console.log(heaviestBagPair([5, 8, 12, 15, 7]));
